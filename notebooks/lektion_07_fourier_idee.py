@@ -17,6 +17,7 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
@@ -24,10 +25,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import lfilter
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return io, lfilter, mo, np, plt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 07: Die Fourier-Idee (jedes Signal als Summe von Sinuswellen)
@@ -53,7 +57,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Die Grundidee
@@ -141,7 +145,7 @@ def _(SR, a1, a2, a3, als_wav, f1, f2, f3, mo, np, plt, spektrum):
     return (mischung,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 2. Wie findet man die Zutaten? Der Vergleich mit Testwellen
@@ -204,7 +208,7 @@ def _(SR, mischung, mo, np, plt, test_f):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. DFT, Frequenzraster und Auflösung
@@ -276,7 +280,7 @@ def _(SR, abstand, dauer, mo, np, plt, spektrum):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. FFT: warum sie die Welt verändert hat
@@ -350,7 +354,7 @@ def _(SR, als_wav, f0, lfilter, mo, np, plt, spektrum, vokal):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Fourier auf langsamen Kurven: Tremor
@@ -427,7 +431,7 @@ def _(SR, als_wav, lfilter, mo, np, plt, trem_f, trem_tiefe):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Beobachtungsaufgaben**
@@ -471,7 +475,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Übung: Eine DFT von Hand für eine einzige Frequenz
@@ -504,7 +508,7 @@ def _(SR, f1, f2, f3, mischung, mo, np):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -527,7 +531,7 @@ man die Zutat unabhängig von ihrer Phase. Genau das erledigen die komplexen Zah
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 11. Verständnisfragen
@@ -541,7 +545,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -552,7 +556,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Warum ergibt das "Vergleichen mit einer Testwelle" (multiplizieren und mitteln)
@@ -562,7 +566,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -573,7 +577,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Was würde passieren, wenn du einen Stimmtremor von etwa 5 Hz finden willst, indem
@@ -584,7 +588,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -595,7 +599,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

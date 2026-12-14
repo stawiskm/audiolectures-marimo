@@ -19,6 +19,7 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
     from functools import lru_cache
 
     import marimo as mo
@@ -29,10 +30,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import butter, lfilter, sosfilt
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return butter, io, lfilter, lru_cache, mo, np, opensmile, pd, plt, sosfilt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 18: Standardisierte Merkmalssets: eGeMAPS und openSMILE
@@ -219,7 +223,7 @@ def _(butter, io, lfilter, lru_cache, np, opensmile, sosfilt, wavfile):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Warum braucht man ein Standardset?
@@ -381,7 +385,7 @@ def _(als_wav, funktionale, lld_a, llds, mit_raum, mo, np, pd, plt, satz, stimme
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus und beobachte:**
@@ -574,7 +578,7 @@ def _(als_wav, funktionale, mit_raum, mo, np, pd, satz, st_nach_hz, variante_b):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -685,7 +689,7 @@ def _(f0_c, funktionale, mit_raum, mo, np, plt, satz, st_nach_hz, stimmhafter_an
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -750,7 +754,7 @@ def _(SR, als_wav, funktionale, mit_raum, mo, np, pd, quelle_d, satz, st_nach_hz
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -815,7 +819,7 @@ def _(funktionale, mit_raum, mo, np, pause_e, plt, satz):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:** Die Kurve steigt, aber viel flacher als die Diagonale. Wenn die echten
@@ -930,7 +934,7 @@ def _(innen_f, k_f, mo, n_f, np, p_f, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus und beobachte:**
@@ -988,7 +992,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Übung: Funktionale selbst berechnen und eine Plausibilitätsprüfung bauen
@@ -1077,7 +1081,7 @@ def _(mo, np, pd, uebung):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -1124,7 +1128,7 @@ fest und berichtet sie.
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 11. Verständnisfragen
@@ -1139,7 +1143,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -1150,7 +1154,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Eine Pilotstudie mit 24 Personen (12 mit Parkinson, 12 gesund) berechnet alle 88
@@ -1161,7 +1165,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -1172,7 +1176,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Eine Person **flüstert** einen Text. eGeMAPS gibt aus: F0 etwa 300 Hz, Jitter 6 Prozent, HNR
@@ -1184,7 +1188,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -1196,7 +1200,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

@@ -1,0 +1,110 @@
+# Aufbau des Kurses: Reihenfolge, Titel und Exportart jeder Lektion.
+#
+# modus = "run"   Ansicht ohne Code
+# modus = "edit"  Code veränderbar; Zellen mit hide_code=True sind eingeklappt
+#                 (in Modul 1 alle ausser den Übungszellen)
+# modus = "lokal" läuft nicht im Browser, wird nur verlinkt
+
+[[modul]]
+titel = "Modul 1: Grundlagen Schall und Sprache"
+
+[[modul.lektion]]
+datei = "lektion_01_was_ist_schall.py"
+titel = "Was ist Schall? Was ist Sprach-Audio-Analyse?"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_02_quelle_filter_modell.py"
+titel = "Wie entsteht Sprache? Das Quelle-Filter-Modell"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_03_abtastung_nyquist.py"
+titel = "Digitalisierung, Abtastung und Nyquist"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_04_quantisierung_dezibel.py"
+titel = "Quantisierung, Bit-Tiefe, Dezibel"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_05_phonetik_laute.py"
+titel = "Phonetik für Signalverarbeiter"
+modus = "edit"
+
+[[modul]]
+titel = "Modul 2: Signalverarbeitung"
+
+[[modul.lektion]]
+datei = "lektion_06_zeitbereich_merkmale.py"
+titel = "Merkmale im Zeitbereich (Energie, RMS, Nulldurchgangsrate)"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_07_fourier_idee.py"
+titel = "Die Fourier-Idee (jedes Signal als Summe von Sinuswellen)"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_08_fensterung_stft.py"
+titel = "Fensterung und Kurzzeit-Fourier-Transformation (STFT)"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_09_spektrogramm_lesen.py"
+titel = "Das Spektrogramm lesen"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_10_filter.py"
+titel = "Filter (Tiefpass, Hochpass, Pre-Emphasis)"
+modus = "edit"
+
+[[modul.lektion]]
+datei = "lektion_11_mel_filterbank.py"
+titel = "Die Mel-Skala und Filterbänke"
+modus = "lokal"
+
+[[modul.lektion]]
+datei = "lektion_12_cepstrum_mfcc.py"
+titel = "Cepstrum und MFCC"
+modus = "lokal"
+
+[[modul]]
+titel = "Modul 3: Sprachmerkmale"
+
+[[modul.lektion]]
+datei = "lektion_13_grundfrequenz_f0.py"
+titel = "Die Grundfrequenz F0"
+modus = "lokal"
+
+[[modul.lektion]]
+datei = "lektion_14_formanten_lpc.py"
+titel = "Formanten und lineare Prädiktion (LPC)"
+modus = "lokal"
+
+[[modul.lektion]]
+datei = "lektion_15_jitter_shimmer_hnr.py"
+titel = "Stimmqualität mit Jitter, Shimmer und HNR"
+modus = "lokal"
+
+[[modul.lektion]]
+datei = "lektion_16_prosodie_zeitstruktur.py"
+titel = "Prosodie und Zeitstruktur"
+modus = "lokal"
+
+[[modul.lektion]]
+datei = "lektion_17_voice_activity_detection.py"
+titel = "Voice Activity Detection (VAD)"
+modus = "lokal"
+
+[[modul.lektion]]
+datei = "lektion_18_egemaps_opensmile.py"
+titel = "Standardisierte Merkmalssets: eGeMAPS und openSMILE"
+modus = "lokal"
+
+[[modul.lektion]]
+datei = "lektion_19_praat_parselmouth.py"
+titel = "Praxis: Praat und parselmouth"
+modus = "lokal"

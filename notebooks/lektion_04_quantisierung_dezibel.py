@@ -14,9 +14,10 @@ __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
@@ -24,10 +25,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import lfilter
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return io, lfilter, mo, np, plt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 04: Quantisierung, Bit-Tiefe, Dezibel
@@ -51,7 +55,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Zwei Rundungen beim Digitalisieren
@@ -98,7 +102,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(io, lfilter, np, wavfile):
     SR = 16000
 
@@ -133,7 +137,7 @@ def _(io, lfilter, np, wavfile):
     return SR, als_wav, db, quantisieren, rms, vokal
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Demo A: Die Treppe sehen und hören
@@ -149,7 +153,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     bits = mo.ui.slider(2, 16, value=8, step=1, label="Bit-Tiefe N", show_value=True)
     pegel = mo.ui.slider(-60, 12, value=-6, step=1, label="Pegel in dBFS (Spitze)", show_value=True)
@@ -157,7 +161,7 @@ def _(mo):
     return bits, pegel
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(SR, als_wav, bits, db, mo, np, pegel, plt, quantisieren, rms, vokal):
     _faktor = 10 ** (pegel.value / 20)
     _sauber = vokal * _faktor                 # das "analoge" Signal, kann über 1 hinausgehen
@@ -196,7 +200,7 @@ def _(SR, als_wav, bits, db, mo, np, pegel, plt, quantisieren, rms, vokal):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Demo B: Die 6-dB-Regel nachrechnen
@@ -209,7 +213,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(db, np, plt, quantisieren, rms, vokal):
     _n_bits = np.arange(2, 17)
     _fig, _ax = plt.subplots(figsize=(8, 3))
@@ -226,7 +230,7 @@ def _(db, np, plt, quantisieren, rms, vokal):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Dezibel
@@ -258,14 +262,14 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     verh = mo.ui.number(start=0.001, stop=1000, value=2, step=0.001, label="Amplitudenverhältnis A / A_ref")
     verh
     return (verh,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(db, mo, verh):
     mo.md(
         f"Verhältnis {verh.value:g} entspricht **{db(verh.value):+.1f} dB**. "
@@ -274,7 +278,7 @@ def _(db, mo, verh):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Clipping und Aussteuerung
@@ -300,14 +304,14 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     clip_gain = mo.ui.slider(0, 20, value=0, step=1, label="Verstärkung über 0 dBFS hinaus (dB)", show_value=True)
     clip_gain
     return (clip_gain,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(SR, als_wav, clip_gain, mo, np, plt):
     _t = np.arange(SR) / SR
     _x = 0.99 * np.sin(2 * np.pi * 200 * _t) * 10 ** (clip_gain.value / 20)
@@ -332,7 +336,7 @@ def _(SR, als_wav, clip_gain, mo, np, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Wichtige Zahlen und Faustregeln
@@ -373,7 +377,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 8. Übung: Pegel messen und Verstärken prüfen
@@ -412,7 +416,7 @@ def _(SR, db, mo, np, quantisieren, rms, vokal):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -433,7 +437,7 @@ Aufnehmen passiert und lässt sich nicht mehr herausrechnen.
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Verständnisfragen
@@ -448,7 +452,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -459,7 +463,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Warum ist eine übersteuerte (geclippte) Aufnahme für die Stimmanalyse
@@ -469,7 +473,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -480,7 +484,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Eine Studie nimmt Parkinson-Patienten (leise Stimmen) und gesunde
@@ -492,7 +496,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -503,7 +507,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

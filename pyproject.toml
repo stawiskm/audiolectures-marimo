@@ -1,9 +1,13 @@
 [project]
-name = "marimo-gitlab-template"
+name = "audiolectures-marimo"
 version = "0.1.0"
-description = "Add your description here"
+description = "Interaktiver Selbstlernkurs: Audio verstehen und mit Python selbst analysieren"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "marimo[recommended]>=0.11.26",
+    "marimo[recommended]>=0.26.1",
 ]
+
+[tool.marimo.runtime]
+# Lektionen rechnen beim lokalen Öffnen sofort los. Für die Webseite setzt das build.py.
+auto_instantiate = true

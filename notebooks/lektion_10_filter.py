@@ -17,12 +17,16 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
     import numpy as np
     from scipy.io import wavfile
     from scipy.signal import butter, freqz, lfilter, sosfilt, sosfiltfilt, sosfreqz, stft, welch
+
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
 
     return (
         butter,
@@ -41,7 +45,7 @@ def _():
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 10: Filter (Tiefpass, Hochpass, Pre-Emphasis)
@@ -66,7 +70,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Was ist ein Filter?
@@ -313,7 +317,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:** Ein Hochpass um 70 Hz entfernt die rote Linie bei 50 Hz, der grüne
@@ -358,7 +362,7 @@ def _(SR, butter, mo, np, plt, sosfreqz):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Ablesen:** Bei 2000 Hz (eine Oktave über $f_c$) dämpft Ordnung 1 nur etwa 7 dB, Ordnung 4 etwa
@@ -444,7 +448,7 @@ def _(SR, butter, grenze_c, mo, np, ordnung_c, plt, sosfilt, sosfiltfilt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Pre-Emphasis: die Höhen anheben
@@ -549,7 +553,7 @@ def _(SR, alpha, als_wav, freqz, lfilter, mo, np, plt, stimme, welch, zeichne_sp
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:** Ohne Pre-Emphasis fällt das Spektrum des a deutlich ab (in diesem
@@ -643,7 +647,7 @@ def _(SR, als_wav, butter, mo, np, plt, sosfiltfilt, stimme, telefon, welch, zei
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Wichtige Zahlen und Faustregeln
@@ -705,7 +709,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Übung: Pre-Emphasis von Hand
@@ -744,7 +748,7 @@ def _(SR, lfilter, mo, np, stimme):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -773,7 +777,7 @@ darf man danach keine Spektralneigung mehr als "natürlichen" Stimmwert berichte
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Verständnisfragen
@@ -788,7 +792,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -798,7 +802,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Was würde passieren, wenn eine Studie mit Männerstimmen einen Hochpass bei 150 Hz
@@ -808,7 +812,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -819,7 +823,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Zwei Kliniken vergleichen die Spektralneigung von Patienten mit Depression. Klinik A
@@ -830,7 +834,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -841,7 +845,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

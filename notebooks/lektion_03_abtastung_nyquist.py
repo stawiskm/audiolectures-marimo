@@ -14,9 +14,10 @@ __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
@@ -24,10 +25,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import butter, lfilter, resample_poly, sosfilt
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return butter, io, lfilter, mo, np, plt, resample_poly, sosfilt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 03: Digitalisierung, Abtastung und Nyquist
@@ -51,7 +55,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Vom Analogen zum Digitalen
@@ -120,7 +124,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(io, np, wavfile):
     SR_HOCH = 48000  # unsere "fast analoge" Referenz
 
@@ -140,7 +144,7 @@ def _(io, np, wavfile):
     return SR_HOCH, alias_frequenz, als_wav, normieren
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     f_ton = mo.ui.slider(100, 12000, value=1000, step=100, label="Tonfrequenz f in Hz", show_value=True)
     fs_bild = mo.ui.dropdown(options=["8000", "16000", "24000"], value="8000", label="Abtastrate fs in Hz")
@@ -148,7 +152,7 @@ def _(mo):
     return f_ton, fs_bild
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(alias_frequenz, f_ton, fs_bild, mo, np, plt):
     _f = f_ton.value
     _fs = int(fs_bild.value)
@@ -178,7 +182,7 @@ def _(alias_frequenz, f_ton, fs_bild, mo, np, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Demo B: Aliasing hören
@@ -197,7 +201,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     fs_sweep = mo.ui.dropdown(options=["8000", "12000", "16000", "24000"], value="8000",
                               label="Ziel-Abtastrate in Hz")
@@ -205,7 +209,7 @@ def _(mo):
     return (fs_sweep,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(SR_HOCH, als_wav, fs_sweep, mo, normieren, np, resample_poly):
     _dauer = 4.0
     _t = np.arange(int(SR_HOCH * _dauer)) / SR_HOCH
@@ -227,7 +231,7 @@ def _(SR_HOCH, als_wav, fs_sweep, mo, normieren, np, resample_poly):
     return (sweep,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Welche Abtastrate für Sprache?
@@ -252,7 +256,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(
     SR_HOCH,
     als_wav,
@@ -302,7 +306,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Abtastrate und Stimmqualität (Jitter)
@@ -338,7 +342,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     fs_jitter = mo.ui.dropdown(options=["8000", "16000", "44100", "96000"], value="8000",
                                label="Abtastrate für die Jitter-Messung (Hz)")
@@ -346,7 +350,7 @@ def _(mo):
     return (fs_jitter,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(fs_jitter, mo, np):
     _rng = np.random.default_rng(3)
     _T0 = 1 / 120
@@ -367,7 +371,7 @@ def _(fs_jitter, mo, np):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Wichtige Zahlen und Faustregeln
@@ -410,7 +414,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Übung: Alias-Frequenzen vorhersagen und korrekt heruntersampeln
@@ -445,7 +449,7 @@ def _(alias_frequenz, mo, resample_poly, sweep):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -466,7 +470,7 @@ Alias zurück.
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Verständnisfragen
@@ -480,7 +484,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -491,7 +495,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Warum versteht man am Telefon die Vokale in "Fisch" problemlos, verwechselt
@@ -501,7 +505,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -511,7 +515,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Was würde passieren, wenn eine Klinik Jitter-Werte aus Telefonaufnahmen
@@ -521,7 +525,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -532,7 +536,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur
