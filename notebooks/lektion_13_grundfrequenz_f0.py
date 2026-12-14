@@ -18,6 +18,7 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
 
     import librosa
     import marimo as mo
@@ -26,10 +27,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import lfilter
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return io, lfilter, librosa, mo, np, plt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 13: Die Grundfrequenz F0
@@ -122,7 +126,7 @@ def _(io, lfilter, np, wavfile):
     return FORMANTEN, SR, als_wav, konstant, rauschen, vokal
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Was ist F0, und was ist Tonhöhe?
@@ -232,7 +236,7 @@ def _(FORMANTEN, SR, als_wav, f0_a, konstant, mo, np, plt, tau_a, vokal):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:** Bei $\tau = T_0$ (zum Beispiel 8 ms bei 125 Hz) liegen die Kurven fast
@@ -386,7 +390,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus:**
@@ -567,7 +571,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -704,7 +708,7 @@ def _(SR, als_wav, ceiling_d, floor_d, librosa, mo, np, plt, satz, satz_wahr):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus:**
@@ -807,7 +811,7 @@ def _(fehler_e, mo, np, plt, umfang_e):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:** Ohne Oktavfehler ist die Standardabweichung in Halbtönen für beide gleich,
@@ -868,7 +872,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Übung: Dein eigener F0-Tracker
@@ -935,7 +939,7 @@ def _(SR, librosa, mo, np, plt, satz_uebung):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -972,7 +976,7 @@ verfälscht vor allem die **mittlere F0**, ein springender vor allem die **Varia
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 11. Verständnisfragen
@@ -986,7 +990,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -997,7 +1001,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Eine Studie vergleicht die F0-Standardabweichung in **Hertz** zwischen einer
@@ -1009,7 +1013,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -1020,7 +1024,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Ein F0-Tracker ohne Stimmhaft-Entscheidung liefert beim Wort "Sonne" für das s einen Wert
@@ -1032,7 +1036,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -1042,7 +1046,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

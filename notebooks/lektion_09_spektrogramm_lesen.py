@@ -17,6 +17,7 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
@@ -24,10 +25,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import find_peaks, lfilter, stft
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return find_peaks, io, lfilter, mo, np, plt, stft, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 09: Das Spektrogramm lesen
@@ -51,7 +55,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Was ist ein Spektrogramm?
@@ -200,7 +204,7 @@ def _(als_wav, fensterlaenge, mo, plt, wort, zeichne):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Laute lesen
@@ -255,7 +259,7 @@ def _(A, I, U, als_wav, mo, np, plt, stille, vokal, zeichne, zeige):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Darstellung beachten
@@ -307,7 +311,7 @@ def _(A, als_wav, dyn, leck, mo, np, plt, rauschen, vokal, zeichne):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Beobachtungsaufgaben**
@@ -348,7 +352,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Übung: Pulsstreifen automatisch zählen
@@ -377,7 +381,7 @@ def _(SR, find_peaks, mo, np, wort):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -397,7 +401,7 @@ durcheinander. Robuste F0-Verfahren (Autokorrelation, YIN) kommen in Lektion 13.
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Verständnisfragen
@@ -411,7 +415,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -422,7 +426,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Was würde im Spektrogramm passieren, wenn dieselbe Person das Wort "Tasse" einmal
@@ -432,7 +436,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -442,7 +446,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Eine Logopädin zeigt dir zwei Spektrogramme des Wortes "Tante", eines von einer
@@ -453,7 +457,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -464,7 +468,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

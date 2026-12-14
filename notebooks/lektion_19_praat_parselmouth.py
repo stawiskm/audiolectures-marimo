@@ -20,6 +20,7 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
     from functools import lru_cache
 
     import marimo as mo
@@ -32,10 +33,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import lfilter
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return call, io, lfilter, lru_cache, mo, np, opensmile, parselmouth, pd, plt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 19: Praxis: Praat und parselmouth
@@ -242,7 +246,7 @@ def _(call, io, lfilter, lru_cache, np, opensmile, parselmouth, wavfile):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(PRAAT_VERSION, mo, parselmouth):
     mo.md(rf"""
     ## 1. Was ist Praat, was ist parselmouth?
@@ -384,7 +388,7 @@ def _(SR, als_wav, call, melodie, mo, np, plt, sound, stimme_a, stimmqualitaet):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -527,7 +531,7 @@ def _(SR, ceiling_b, floor_b, melodie, methode_b, mo, np, pitch_ac, pitch_cc, pl
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus und beobachte:**
@@ -637,7 +641,7 @@ def _(als_wav, faktor_c, hauch_c, jitter_c, mo, np, pd, shimmer_c, sound, stimmq
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus und beobachte:**
@@ -722,7 +726,7 @@ def _(VOKALE, formanten, maxf_d, mo, np, pd, person_d, plt, sound, vokal, vokal_
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -798,7 +802,7 @@ def _(egemaps, formanten, mo, np, pd, pitch_cc, sound, stimmqualitaet, vokal):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -901,7 +905,7 @@ def _(als_wav, art_f, bw_f, egemaps, mo, np, pd, pitch_cc, sound, stimmhaft_ante
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -1000,7 +1004,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 11. Übung: deine eigene Stimmanalyse-Pipeline
@@ -1073,7 +1077,7 @@ def _(PRAAT_VERSION, formanten, mo, np, pd, pitch_cc, sound, stimmhaft_anteil, s
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -1126,7 +1130,7 @@ Messwerte.
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 12. Verständnisfragen
@@ -1142,7 +1146,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -1154,7 +1158,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Eine Klinik misst Patientinnen und Patienten mit **Praat**, eine Partnerklinik ihre
@@ -1166,7 +1170,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -1178,7 +1182,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Eine Person **flüstert** ein langes a. Praat mit Standardwerten meldet: 64 Prozent stimmhafte
@@ -1190,7 +1194,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -1202,7 +1206,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

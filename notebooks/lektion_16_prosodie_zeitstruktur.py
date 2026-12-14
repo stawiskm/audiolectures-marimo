@@ -18,6 +18,7 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
     from functools import lru_cache
 
     import librosa
@@ -27,10 +28,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import butter, find_peaks, lfilter, sosfilt
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return butter, find_peaks, io, lfilter, librosa, lru_cache, mo, np, plt, sosfilt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 16: Prosodie und Zeitstruktur
@@ -255,7 +259,7 @@ def _(butter, io, lfilter, librosa, lru_cache, np, sosfilt, wavfile):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Was ist Prosodie?
@@ -417,7 +421,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus und beobachte:**
@@ -545,7 +549,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus:**
@@ -622,7 +626,7 @@ def _(lang_c, mo, np, plt, schwelle_c):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:** Die Verteilungen haben zwei Buckel (kurz und lang). Verschiebst du die Schwelle
@@ -742,7 +746,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Probiere aus:**
@@ -861,7 +865,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 11. Übung: Hat die Therapie das Tempo verändert, oder die Pausen?
@@ -936,7 +940,7 @@ def _(mo, therapie):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -980,7 +984,7 @@ Gruppen, die sich vor allem in kurzen Pausen unterscheiden, könnte die Schwelle
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 12. Verständnisfragen
@@ -994,7 +998,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -1006,7 +1010,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Zwei Forschungsgruppen untersuchen Pausen bei Alzheimer an **denselben** Aufnahmen. Gruppe 1
@@ -1018,7 +1022,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -1030,7 +1034,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Eine Person **flüstert** einen Text. Das Programm aus Demo A meldet eine Sprechrate von fast
@@ -1041,7 +1045,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -1052,7 +1056,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

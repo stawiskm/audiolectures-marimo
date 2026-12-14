@@ -18,6 +18,7 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
     import warnings
 
     import librosa
@@ -28,10 +29,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import butter, lfilter, sosfiltfilt
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return butter, dct, idct, io, lfilter, librosa, mo, np, plt, sosfiltfilt, warnings, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 12: Cepstrum und MFCC
@@ -132,7 +136,7 @@ def _(io, lfilter, np, wavfile):
     return FORMANTEN, SR, als_wav, quelle, stimme, vokal, vokaltrakt
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Das Problem: Quelle und Filter sind ineinander verschränkt
@@ -226,7 +230,7 @@ def _(FORMANTEN, SR, als_wav, f0_a, mo, np, plt, quelle, vokal_a, vokaltrakt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:** Die rote gestrichelte Kurve (Quelle plus Filter in dB) liegt fast genau auf
@@ -395,7 +399,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -483,7 +487,7 @@ def _(FORMANTEN, cepstrum_analyse, f0_b, hauch_b, mo, np, plt, vokal, vokal_b):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Von Log-Mel zu MFCC
@@ -634,7 +638,7 @@ def _(HOP, N_MELS, SR, dct, idct, k_d, librosa, log_mel, mo, np, plt, stimme, ze
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -776,7 +780,7 @@ def _(HOP, SR, als_wav, butter, cmn_e, delta, kanal_e, librosa, mfcc, mo, np, pl
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Was du sehen solltest:**
@@ -858,7 +862,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Übung: MFCC von Hand und Kanalausgleich
@@ -910,7 +914,7 @@ def _(E_uebung, dct, librosa, mo, np):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -936,7 +940,7 @@ fast stillen Bändern). Das ist der Grund, warum Lautstärke und Mikrofonabstand
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Verständnisfragen
@@ -950,7 +954,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -961,7 +965,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Eine Studie nimmt alle Parkinson-Patienten in der Klinik mit einem Headset auf, alle
@@ -973,7 +977,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -984,7 +988,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Bei einer stark behauchten Stimme (oder beim Flüstern) sinkt die CPP stark, und die
@@ -995,7 +999,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -1006,7 +1010,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

@@ -14,19 +14,23 @@ __generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
     import numpy as np
     from scipy.io import wavfile
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return io, mo, np, plt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 01: Was ist Schall? Was ist Sprach-Audio-Analyse?
@@ -48,7 +52,7 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Was ist Schall?
@@ -80,14 +84,14 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     zeit_slider = mo.ui.slider(0, 40, value=0, step=1, label="Zeitpunkt (Schritt)", show_value=True)
     zeit_slider
     return (zeit_slider,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(np, plt, zeit_slider):
     # Jedes Teilchen hat eine Ruhelage x0 und wird um eine kleine Auslenkung verschoben.
     _x0 = np.linspace(0, 10, 120)
@@ -164,7 +168,7 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(io, np, wavfile):
     sr = 16000                      # Abtastrate: 16000 Messwerte pro Sekunde
     t = np.arange(0, 1.0, 1 / sr)   # Zeitachse: 1 Sekunde
@@ -187,7 +191,7 @@ def _(io, np, wavfile):
     return als_wav, sr, ton
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(als_wav, mo, ton):
     tief = ton(120, 0.5)    # etwa männliche Sprechstimme
     hoch = ton(220, 0.5)    # etwa weibliche Sprechstimme
@@ -202,7 +206,7 @@ def _(als_wav, mo, ton):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo, sr):
     T = 1 / 120
     mo.md(
@@ -211,7 +215,7 @@ def _(mo, sr):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Selbst ausprobieren
@@ -221,7 +225,7 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     f_slider = mo.ui.slider(20, 8000, value=220, step=10, label="Frequenz f (Hz)", show_value=True)
     f_zahl = mo.ui.number(start=20, stop=7999, value=220, label="oder exakt eintippen (Hz)")
@@ -231,7 +235,7 @@ def _(mo):
     return A_slider, f_slider, f_zahl, nutze_zahl
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.callout(
         mo.md(
@@ -243,7 +247,7 @@ def _(mo):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     sr_wahl = mo.ui.dropdown(
         options={"16000 Hz": 16000, "44100 Hz": 44100},
@@ -255,7 +259,7 @@ def _(mo):
     return f_hoch, sr_wahl
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(
     A_slider,
     als_wav,
@@ -298,7 +302,7 @@ def _(
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Beobachtungsaufgaben zur Demo**
@@ -309,7 +313,7 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Was ist Sprach-Audio-Analyse?
@@ -349,14 +353,14 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     variation_slider = mo.ui.slider(0, 40, value=25, step=1, label="Tonhöhenschwankung (± Hz)", show_value=True)
     variation_slider
     return (variation_slider,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(als_wav, mo, np, plt, sr, variation_slider):
     _dauer = 2.0
     _tt = np.arange(0, _dauer, 1 / sr)
@@ -378,7 +382,7 @@ def _(als_wav, mo, np, plt, sr, variation_slider):
     mo.vstack([mo.audio(als_wav(_x)), _fig])
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Wichtige Zahlen und Faustregeln
@@ -413,7 +417,7 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Übung: Ein Ton mit Obertönen
@@ -448,7 +452,7 @@ def _(als_wav, mo, ton):
     _ausgabe
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -466,7 +470,7 @@ def _(mo):
     })
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Verständnisfragen
@@ -481,7 +485,7 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     hinweis_1 = mo.accordion({"Hinweis": mo.md(
@@ -492,7 +496,7 @@ def _(mo):
     mo.vstack([antwort_1, hinweis_1])
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Du nimmst eine Person zweimal auf: einmal flüsternd nah am Mikrofon,
@@ -502,7 +506,7 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     hinweis_2 = mo.accordion({"Hinweis": mo.md(
@@ -513,7 +517,7 @@ def _(mo):
     mo.vstack([antwort_2, hinweis_2])
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Warum könnte die Art, **wie** jemand spricht, mehr über die Gesundheit
@@ -521,7 +525,7 @@ def _(mo):
     """)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     hinweis_3 = mo.accordion({"Hinweis": mo.md(
@@ -532,7 +536,7 @@ def _(mo):
     mo.vstack([antwort_3, hinweis_3])
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

@@ -17,6 +17,7 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
@@ -24,10 +25,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import get_window, lfilter, stft
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return get_window, io, lfilter, mo, np, plt, stft, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 08: Fensterung und Kurzzeit-Fourier-Transformation (STFT)
@@ -52,7 +56,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Warum überhaupt Rahmen?
@@ -171,7 +175,7 @@ def _(SR, fa, fenster, mo, np, plt, spektrum_db, wa):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Demo B: Ein leiser Ton neben einem lauten
@@ -213,7 +217,7 @@ def _(SR, fb, fenster, np, pegel, plt, spektrum_db):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Überlappung und die STFT als Ablauf
@@ -308,7 +312,7 @@ def _(SR, als_wav, mo, np, plt, rahmen, satz, stft, wc):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 6. Fenster und Grundfrequenz
@@ -349,7 +353,7 @@ def _(SR, f0_d, fenster_d, mo, np, plt, vokal_a):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Beobachtungsaufgaben**
@@ -397,7 +401,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Übung: Deine eigene STFT
@@ -433,7 +437,7 @@ def _(SR, mo, np, plt, satz):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -455,7 +459,7 @@ von 0 Hz bis 8000 Hz (Nyquist) im Abstand von 16000 / 400 = 40 Hz (Lektion 7).
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 11. Verständnisfragen
@@ -469,7 +473,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -480,7 +484,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Warum nimmt man für Sprache Rahmen von etwa 25 ms und nicht 5 ms oder 200 ms?
@@ -489,7 +493,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -499,7 +503,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Was würde passieren, wenn du die Tonhöhe einer sehr tiefen Stimme (F0 = 60 Hz) mit
@@ -509,7 +513,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -520,7 +524,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

@@ -14,9 +14,10 @@ __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
@@ -24,10 +25,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import lfilter
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return io, lfilter, mo, np, plt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 02: Wie entsteht Sprache? Das Quelle-Filter-Modell
@@ -51,7 +55,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Die Grundidee (Fant, 1960)
@@ -95,7 +99,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(io, lfilter, np, wavfile):
     sr = 16000
     dauer = 1.0
@@ -157,7 +161,7 @@ def _(io, lfilter, np, wavfile):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 3. Der Filter
@@ -195,14 +199,14 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     laenge_slider = mo.ui.slider(8, 20, value=17.5, step=0.5, label="Vokaltraktlänge L (cm)", show_value=True)
     laenge_slider
     return (laenge_slider,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(als_wav, laenge_slider, mo, normieren, quelle_summen, vokaltrakt):
     _L = laenge_slider.value / 100
     _c = 350
@@ -218,7 +222,7 @@ def _(als_wav, laenge_slider, mo, normieren, quelle_summen, vokaltrakt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Das Zusammenspiel
@@ -253,7 +257,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(VOKALE, als_wav, mo, normieren, quelle_summen, vokaltrakt):
     _q = quelle_summen(120)
     _zeilen = [mo.hstack([mo.md("**nur Quelle** (Summen ohne Mundraum)"), mo.audio(als_wav(normieren(_q)))])]
@@ -266,7 +270,7 @@ def _(VOKALE, als_wav, mo, normieren, quelle_summen, vokaltrakt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Demo B: Quelle und Filter getrennt verstellen
@@ -276,7 +280,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(VOKALE, mo):
     vokal_wahl = mo.ui.dropdown(options=list(VOKALE.keys()), value=list(VOKALE.keys())[0], label="Vokal (Filter)")
     quelle_wahl = mo.ui.radio(options=["Summen (stimmhaft)", "Flüstern (Rauschen)"], value="Summen (stimmhaft)", label="Quelle")
@@ -285,7 +289,7 @@ def _(VOKALE, mo):
     return f0_slider, quelle_wahl, vokal_wahl
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(
     VOKALE,
     als_wav,
@@ -326,7 +330,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Beobachtungsaufgaben zur Demo**
@@ -382,7 +386,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Übung: Ein Kinder-"a"
@@ -418,7 +422,7 @@ def _(VOKALE, als_wav, mo, normieren, quelle_summen, vokaltrakt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -441,7 +445,7 @@ des Modells.
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 10. Verständnisfragen
@@ -456,7 +460,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -467,7 +471,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Warum kann man ein geflüstertes "i" von einem geflüsterten "u"
@@ -476,7 +480,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -486,7 +490,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Was würde mit F0 und mit den Formanten passieren, wenn jemand Helium
@@ -496,7 +500,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -507,7 +511,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur

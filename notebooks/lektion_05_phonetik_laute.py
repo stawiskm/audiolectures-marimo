@@ -14,9 +14,10 @@ __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import io
+    import mimetypes
 
     import marimo as mo
     import matplotlib.pyplot as plt
@@ -24,10 +25,13 @@ def _():
     from scipy.io import wavfile
     from scipy.signal import butter, lfilter, sosfilt
 
+    # Chrome kennt den WAV-Namen von Python 3.14 nicht. Ohne diese Zeile bleiben die Töne stumm.
+    mimetypes.add_type("audio/wav", ".wav")
+
     return butter, io, lfilter, mo, np, plt, sosfilt, wavfile
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Lektion 05: Phonetik für Signalverarbeiter
@@ -52,7 +56,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 1. Grundbegriffe
@@ -101,7 +105,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(butter, io, lfilter, np, sosfilt, wavfile):
     SR = 22050  # höher als 16 kHz, damit das s (Energie bis 8 kHz und mehr) Platz hat
     DAUER = 1.0
@@ -186,14 +190,14 @@ def _(butter, io, lfilter, np, sosfilt, wavfile):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(LAUTE, mo):
     laut = mo.ui.dropdown(LAUTE, value="a", label="Laut")
     laut
     return (laut,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(SR, als_wav, laut, laut_bauen, mo, np, nulldurchgaenge_pro_s, periodizitaet, plt):
     _x = laut_bauen(laut.value)
     _per, _f0 = periodizitaet(_x)
@@ -232,7 +236,7 @@ def _(SR, als_wav, laut, laut_bauen, mo, np, nulldurchgaenge_pro_s, periodizitae
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Beobachtungsaufgaben zu Demo A**
@@ -267,14 +271,14 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     umfang = mo.ui.slider(0.3, 1.0, value=1.0, step=0.05, label="Artikulationsumfang (1 = gesund, deutlich)", show_value=True)
     umfang
     return (umfang,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(VOKALE, mo, np, plt, umfang):
     _mitte = np.array([500.0, 1500.0])
     _p = {v: _mitte + umfang.value * (np.array(VOKALE[v][:2]) - _mitte) for v in "aiu"}
@@ -308,7 +312,7 @@ def _(VOKALE, mo, np, plt, umfang):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 4. Konsonanten
@@ -366,7 +370,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(SR, VOKALE, als_wav, bandpass, formantfilter, mo, np, periodizitaet, plt, rauschen, stimmton):
     _f = 0.3 * bandpass(rauschen(int(0.15 * SR), seed=1), 300, 10000)
     _i = formantfilter(stimmton(120, int(0.3 * SR)), VOKALE["i"])
@@ -397,7 +401,7 @@ def _(SR, VOKALE, als_wav, bandpass, formantfilter, mo, np, periodizitaet, plt, 
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 5. Wichtige Zahlen und Faustregeln
@@ -443,7 +447,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 8. Übung: "ta" gegen "da" über die VOT
@@ -478,7 +482,7 @@ def _(SR, VOKALE, als_wav, formantfilter, mo, np, rauschen, stimmton):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.accordion({
         "Lösung anzeigen": mo.md(r"""
@@ -502,7 +506,7 @@ Klinisch ist die VOT interessant, weil sie präzises Timing zwischen Mund und Ke
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## 9. Verständnisfragen
@@ -516,7 +520,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_1 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_1, mo.accordion({"Hinweis": mo.md(
@@ -527,7 +531,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 2.** Was würde mit dem Vokaldreieck eines Menschen passieren, der Zunge und Kiefer
@@ -537,7 +541,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_2 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_2, mo.accordion({"Hinweis": mo.md(
@@ -547,7 +551,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Frage 3.** Ein Programm berechnet in jedem 20-ms-Stück des Satzes "Fisch in der Tasse"
@@ -558,7 +562,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     antwort_3 = mo.ui.text_area(placeholder="Deine Antwort in eigenen Worten ...", full_width=True, rows=6)
     mo.vstack([antwort_3, mo.accordion({"Hinweis": mo.md(
@@ -569,7 +573,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Literatur
