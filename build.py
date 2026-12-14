@@ -4,11 +4,16 @@ Aufruf:  uv run build.py
 Aufbau, Titel und Exportart der Lektionen stehen in kurs.toml.
 """
 
+import base64
+import hashlib
 import html
+import json
 import shutil
 import subprocess
 import sys
 import tomllib
+import urllib.request
+from importlib.metadata import version
 from pathlib import Path
 
 WURZEL = Path(__file__).parent
@@ -18,6 +23,10 @@ QUELLCODE = "https://github.com/stawiskm/audiolectures-marimo/blob/main/notebook
 MODI = {"run", "edit", "lokal"}
 AUTOSTART_AUS = '"auto_instantiate": false'
 AUTOSTART_AN = '"auto_instantiate": true'
+ASSETS_LOKAL = "./assets/"
+MARIMO_PAKET = f"npm/@marimo-team/frontend@{version('marimo')}"
+ASSETS_CDN = f"https://cdn.jsdelivr.net/{MARIMO_PAKET}/dist/assets/"
+ASSETS_LISTE = f"https://data.jsdelivr.com/v1/packages/{MARIMO_PAKET}?structure=flat"
 
 
 def kurs_laden():
@@ -57,7 +66,28 @@ def exportieren(lektion):
     seite = ziel.read_text(encoding="utf-8")
     if seite.count(AUTOSTART_AUS) != 1:
         sys.exit("marimo hat das Exportformat geändert: Autostart lässt sich nicht setzen.")
-    ziel.write_text(seite.replace(AUTOSTART_AUS, AUTOSTART_AN), encoding="utf-8")
+    if ASSETS_LOKAL not in seite:
+        sys.exit("marimo hat das Exportformat geändert: Verweise auf assets/ nicht gefunden.")
+    seite = seite.replace(AUTOSTART_AUS, AUTOSTART_AN).replace(ASSETS_LOKAL, ASSETS_CDN)
+    ziel.write_text(seite, encoding="utf-8")
+
+
+def assets_auslagern():
+    """Löscht public/assets/, nachdem geprüft ist, dass jsDelivr dieselben Dateien hat.
+
+    Eine Lektion lädt rund 265 dieser Dateien. GitHub Pages sperrt nach einigen schnellen
+    Aufrufen (Fehler 429), und die Seite bleibt weiss. Darum kommen sie von jsDelivr.
+    """
+    with urllib.request.urlopen(ASSETS_LISTE, timeout=60) as antwort:
+        online = {datei["name"]: datei["hash"] for datei in json.load(antwort)["files"]}
+    ordner = AUSGABE / "assets"
+    for pfad in ordner.rglob("*"):
+        if pfad.is_file():
+            name = f"/dist/assets/{pfad.relative_to(ordner).as_posix()}"
+            pruefsumme = base64.b64encode(hashlib.sha256(pfad.read_bytes()).digest()).decode()
+            if online.get(name) != pruefsumme:
+                sys.exit(f"jsDelivr hat nicht dieselbe Datei wie marimo: {name}")
+    shutil.rmtree(ordner)
 
 
 def startseite(module):
@@ -88,6 +118,7 @@ def main():
         for lektion in modul["lektion"]:
             if lektion["modus"] != "lokal":
                 exportieren(lektion)
+    assets_auslagern()
     # marimo legt eine Anleitung für KI-Assistenten bei, die nicht auf die Kursseite gehört.
     (AUSGABE / "CLAUDE.md").unlink(missing_ok=True)
     startseite(module)

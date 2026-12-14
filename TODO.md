@@ -55,9 +55,11 @@ Legende: `[ ]` offen · `[~]` in Arbeit · `[x]` erledigt · **(F)** = braucht E
 - [x] Code von Text-, Frage- und Lösungszellen eingeklappt (sonst sieht man im `edit`-Modus
       Markdown-Quelltext und die Lösungen vor dem Versuch).
 - [x] Seite unter dem Pfad `/audiolectures-marimo/` lokal getestet.
-- [ ] Änderungen committen und pushen.
+- [x] Umzug in `main` übernommen und veröffentlicht (14.12.2026).
 - [x] In GitHub *Settings → Pages → Source: GitHub Actions* aktiviert.
-- [ ] Veröffentlichte Seite einmal prüfen.
+- [x] Veröffentlichte Seite geprüft (14.12.2026, Chrome/macOS): Links, L01–L10, alle 33 Töne, Übung in L01.
+- [x] Läufe desselben Branches werden nacheinander veröffentlicht, damit ein älterer Stand nie den
+      neueren überschreibt.
 - [ ] Lizenzdateien anlegen: CC BY 4.0 für Texte, MIT für Code; Rechteinhaber vorher klären **(F)**.
 
 ## Phase 2 – WASM-Tauglichkeit klären und lösen
@@ -75,7 +77,10 @@ Legende: `[ ]` offen · `[~]` in Arbeit · `[x]` erledigt · **(F)** = braucht E
 - [x] Weisse Seite (früher bei L06 beobachtet) geklärt: Eine Seite lädt rund 270 Dateien auf einmal.
       Der einfache Testserver `python -m http.server` wies einen Teil ab, und wenn eine wichtige Datei
       fehlt, bleibt die Seite weiss. Mit einem Server ohne diese Grenze: 0 von 40 Aufrufen.
-      Auf der veröffentlichten Seite nochmals prüfen.
+- [x] GitHub Pages sperrte nach 11 schnellen Aufrufen vorübergehend (Fehler 429), und die Seite blieb
+      weiss. Die marimo-Dateien kommen darum neu von jsDelivr: 1 statt 264 Anfragen pro Lektion an
+      GitHub. Lokal geprüft: 0 von 20 schnellen Aufrufen weiss.
+- [ ] Nach der Veröffentlichung prüfen, dass die Sperre auf der echten Seite nicht mehr auftritt.
 - [ ] Leere Phase beim Laden: Der vorgerechnete Text verschwindet rund 2 s lang, bis Python bereit ist
       (auf langsamen Geräten länger). Die Startseite weist darauf hin; besser wäre eine Ladeanzeige
       in der Lektion.
