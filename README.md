@@ -165,6 +165,11 @@ Bei jedem Push auf `main` baut GitHub Actions die Seite und veröffentlicht sie 
 Pages. Dafür muss einmalig unter *Settings → Pages → Source* „GitHub Actions“ gewählt werden.
 Eine neue Lektion braucht einen Eintrag in `kurs.toml`, sonst bricht der Build ab.
 
+Die Programmdateien von marimo lädt der Browser von [jsDelivr](https://www.jsdelivr.com/), nicht
+von GitHub Pages. Eine Lektion braucht rund 265 davon, und GitHub sperrt bei zu vielen Anfragen.
+Der Build prüft, dass die Dateien dort mit der installierten marimo-Version übereinstimmen, und
+bricht sonst ab.
+
 ### Qualitätsstandards für Lektionen
 
 Diese Standards sind das Ziel. Die bestehenden Lektionen werden noch daran geprüft.
